@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KL's Natural Beauty Bar | Natural Hair Salon in Lagos</title>
+<meta name="description" content="KL's Natural Beauty Bar, natural hair styling, pampering treatments, bridal hair and training across three Lagos branches: Dolphin Estate Ikoyi, Lekki and Ogba. Book a service in one place.">
+<meta property="og:title" content="KL's Natural Beauty Bar | Unapologetically You">
+<meta property="og:description" content="We redefine beauty for the African woman, one natural strand at a time. Three Lagos branches, one booking.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#2b1a17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232b1a17'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-size='28' fill='%23e8a06a' text-anchor='middle'%3EKL%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+ --cocoa:#2b1a17; --cocoa2:#3d2620; --bone:#f6eee3; --bone2:#efe2d0; --card:#fffaf2;
+ --clay:#b5502a; --clay2:#e8a06a; --olive:#6b6a4a; --ink:#33211b; --muted:#7a655c;
+ --r:22px; --r-in:14px;
+ --shadow:0 1px 2px rgba(43,26,23,.06),0 8px 24px rgba(43,26,23,.08),0 24px 48px rgba(43,26,23,.07);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',system-ui,sans-serif;background:var(--bone);color:var(--ink);line-height:1.55;-webkit-tap-highlight-color:transparent}
+img{max-width:100%;display:block;outline:1px solid oklch(0 0 0/.1);outline-offset:-1px}
+a{color:inherit}
+.wrap{max-width:1220px;margin:0 auto;padding:0 20px}
+/* nav */
+header{position:sticky;top:0;z-index:50;background:rgba(246,238,227,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(43,26,23,.09)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
+.logo{font-family:Gloock,Georgia,serif;font-size:1.45rem;letter-spacing:.02em;text-decoration:none}
+.logo span{color:var(--clay)}
+.logo small{display:block;font-family:'Instrument Sans';font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;font-weight:500;font-size:.95rem}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--clay);color:#fff;border:0;border-radius:999px;padding:12px 22px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;position:relative;overflow:hidden;transition:transform 150ms ease-out,background 150ms ease-out}
+.btn:active{transform:scale(.96)}
+.btn::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left 600ms ease-out}
+@media(hover:hover){.btn:hover{background:#9c4222}.btn:hover::after{left:120%}.links a:hover{color:var(--clay)}}
+.btn.ghost{background:transparent;color:var(--cocoa);border:1.5px solid var(--cocoa)}
+.burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer;color:var(--cocoa)}
+.mobile{display:none;flex-direction:column;gap:4px;padding:0 0 16px}
+.mobile a{padding:10px 4px;text-decoration:none;font-weight:600;border-top:1px solid rgba(43,26,23,.08)}
+.mobile.open{display:flex}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:22px 0 8px}
+.tile{background:var(--card);border:1px solid transparent;border-radius:var(--r);box-shadow:var(--shadow);padding:26px;overflow:hidden;position:relative}
+.tile.dark{background:var(--cocoa);color:var(--bone)}
+.tile.clay{background:var(--clay);color:#fff}
+.tile.olive{background:var(--olive);color:#f2f0e2}
+.eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--clay);margin-bottom:12px}
+.dark .eyebrow,.clay .eyebrow,.olive .eyebrow{color:var(--clay2)}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(2.4rem,5.2vw,4rem)}
+h1 em{font-style:normal;color:var(--clay)}
+h2{font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:10px}
+h3{font-size:1.25rem;margin-bottom:6px}
+.lede{font-size:1.08rem;color:var(--muted);max-width:52ch;margin:14px 0 22px}
+.dark .lede{color:#d8c6b8}
+.brand{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column;justify-content:center}
+.photo{grid-column:span 2;grid-row:span 2;padding:0;min-height:420px}
+.photo .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease-out}
+.photo .slide.on{opacity:1}
+.photo img{width:100%;height:100%;object-fit:cover;animation:kenburns 18s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,1.5%)}}
+.badge{position:absolute;left:18px;bottom:18px;z-index:3;background:rgba(43,26,23,.82);color:var(--bone);border-radius:var(--r-in);padding:12px 16px;backdrop-filter:blur(8px);animation:floaty 5s ease-in-out infinite}
+.badge b{font-family:Gloock,serif;font-weight:400;font-size:1.05rem;display:block}
+.badge span{font-size:.82rem;color:#e5d3c2}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.stat{text-align:left}
+.stat .num{font-family:Gloock,serif;font-size:2.6rem;line-height:1;color:var(--clay)}
+.dark .num,.clay .num{color:#fff}
+.stat p{color:var(--muted);font-size:.92rem;margin-top:6px}
+.dark p,.clay p{color:#e8d8ca}
+.wide{grid-column:span 4}
+.half{grid-column:span 2}
+.tall{grid-row:span 2}
+/* marquee loop */
+.marquee{overflow:hidden;background:var(--cocoa);color:var(--bone);border-radius:999px;padding:12px 0;margin:16px 0 4px}
+.marquee .track{display:flex;gap:0;width:max-content;animation:scrollx 30s linear infinite}
+.marquee span{white-space:nowrap;padding:0 22px;font-family:Gloock,serif;font-size:1.05rem}
+.marquee i{color:var(--clay2);font-style:normal}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+/* services */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tab{border:1.5px solid rgba(43,26,23,.25);background:transparent;border-radius:999px;padding:8px 18px;font:inherit;font-weight:600;cursor:pointer;transition:background 150ms ease-out,color 150ms ease-out,transform 150ms ease-out}
+.tab:active{transform:scale(.96)}
+.tab.on{background:var(--cocoa);color:var(--bone);border-color:var(--cocoa)}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.svc{background:var(--bone);border-radius:var(--r-in);padding:20px;display:flex;flex-direction:column;gap:8px}
+.svc .cat{font-size:.65rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--clay)}
+.svc p{color:var(--muted);font-size:.93rem;flex:1}
+.svc .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.price{font-size:.85rem;font-weight:600;color:var(--olive)}
+.booklink{background:none;border:0;font:inherit;font-weight:700;color:var(--clay);cursor:pointer;padding:4px 0}
+.booklink:active{transform:scale(.96)}
+/* branches */
+.branch{display:flex;flex-direction:column;gap:6px}
+.branch .addr{font-weight:600}
+.branch .hours{color:var(--muted);font-size:.9rem;white-space:pre-line}
+.branch a.tel{font-weight:700;color:var(--clay);text-decoration:none}
+.pill{display:inline-block;background:var(--bone2);color:var(--cocoa);border-radius:999px;padding:3px 12px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;width:max-content}
+/* booking */
+.booking{display:grid;grid-template-columns:1.5fr 1fr;gap:28px}
+label{font-weight:600;font-size:.9rem;display:block;margin:16px 0 6px}
+input,select,textarea{width:100%;font:inherit;padding:12px 14px;border:1.5px solid rgba(43,26,23,.28);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--clay);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid rgba(43,26,23,.28);background:#fff;border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer;transition:background 150ms ease-out,color 150ms ease-out,transform 150ms ease-out}
+.chip:active{transform:scale(.96)}
+.chip.on{background:var(--clay);border-color:var(--clay);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.summary{background:var(--cocoa);color:var(--bone);border-radius:var(--r-in);padding:22px;height:max-content;position:sticky;top:96px}
+.summary h3{color:var(--clay2)}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:14px 0;font-size:.94rem}
+.summary dt{color:#cbb5a4}.summary dd{font-weight:600;text-align:right}
+.ref{font-family:ui-monospace,monospace;background:rgba(255,255,255,.1);border-radius:8px;padding:8px 12px;text-align:center;letter-spacing:.06em}
+.confirm{display:none;margin-top:16px;background:#eef0e2;border:1px solid var(--olive);border-radius:var(--r-in);padding:16px}
+.confirm.show{display:block}
+/* quotes + faq */
+.quote{font-family:Gloock,serif;font-size:1.22rem;line-height:1.4}
+.who{margin-top:12px;font-weight:700;color:var(--clay);font-size:.9rem}
+.faq-item{border-top:1px solid rgba(43,26,23,.12)}
+.faq-q{width:100%;background:none;border:0;font:inherit;font-weight:700;text-align:left;padding:16px 0;cursor:pointer;display:flex;justify-content:space-between;gap:14px}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows 300ms ease-out}
+.faq-a>div{overflow:hidden}
+.faq-a p{padding-bottom:16px;color:var(--muted)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-q .ic{transition:transform 300ms ease-out;color:var(--clay)}
+.faq-item.open .ic{transform:rotate(45deg)}
+footer{background:var(--cocoa);color:#d8c6b8;margin-top:40px;padding:44px 0 30px}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+footer h3{color:var(--bone)}
+footer a{color:var(--clay2);text-decoration:none}
+.credit{margin-top:30px;padding-top:18px;border-top:1px solid rgba(246,238,227,.15);font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.float-book{position:fixed;right:18px;bottom:18px;z-index:60;box-shadow:var(--shadow);animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@media(max-width:900px){
+ .bento{grid-template-columns:1fr 1fr}
+ .brand,.photo,.wide,.half{grid-column:span 2}
+ .booking{grid-template-columns:1fr}.summary{position:static}
+ .links{display:none}.burger{display:block}
+}
+@media(max-width:560px){
+ .bento{grid-template-columns:1fr}
+ .brand,.photo,.wide,.half{grid-column:span 1}
+ .photo{min-height:320px}.two{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <nav class="nav" aria-label="Main">
+  <a class="logo" href="#top">KL<span>'s</span><small>Natural Beauty Bar</small></a>
+  <div class="links">
+   <a href="#services">Services</a><a href="#branches">Branches</a><a href="#voices">Client voices</a><a href="#faq">Questions</a>
+   <a class="btn" href="#book">Book a service</a>
+  </div>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+ </nav>
+ <div class="mobile" id="mobileMenu">
+  <a href="#services">Services</a><a href="#branches">Branches</a><a href="#voices">Client voices</a><a href="#faq">Questions</a><a href="#book">Book a service</a>
+ </div>
+</div></header>
+
+<main class="wrap" id="top">
+ <div class="bento">
+  <section class="tile brand reveal">
+   <p class="eyebrow">Natural hair salon, Lagos</p>
+   <h1>Unapologetically <em>you,</em> one natural strand at a time.</h1>
+   <p class="lede">KL's Natural Beauty Bar is a sanctuary where every strand tells a story of confidence, empowerment and embracing unique beauty. Styling, pampering treatments, bridal hair and training, across three Lagos branches. Pick your branch and book in one place, no separate phone calls.</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn" href="#book">Book a service</a>
+    <a class="btn ghost" href="#branches">See the branches</a>
+   </div>
+  </section>
+
+  <section class="tile photo reveal" aria-label="Salon photography, illustrative">
+   <div class="slide on"><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1200&q=80" alt="Stylist at work in a salon, illustrative photo"></div>
+   <div class="slide"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=1200&q=80" alt="Hair styling in progress, illustrative photo" loading="lazy"></div>
+   <div class="slide"><img src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=1200&q=80" alt="Beauty treatment detail, illustrative photo" loading="lazy"></div>
+   <div class="badge"><b>Three branches, one booking</b><span>Dolphin Estate, Lekki and Ogba</span></div>
+  </section>
+
+  <section class="tile stat reveal"><div class="num" data-count="3">3</div><p>Lagos branches: Dolphin Estate Ikoyi, Lekki and Ogba.</p></section>
+  <section class="tile stat dark reveal"><div class="num" data-count="10" data-suffix=" years">10 years</div><p>Of nurturing, styling and celebrating natural hair, marked at the salon's 10th anniversary.</p></section>
+  <section class="tile stat reveal"><div class="num" data-count="50" data-suffix="+">50+</div><p>Dedicated staff members across the three establishments.</p></section>
+  <section class="tile stat clay reveal"><div class="num" data-count="2000" data-suffix="+">2,000+</div><p>Clients in the KL's clientele, built by founder and creative director Kemi Lewis.</p></section>
+ </div>
+
+ <div class="marquee" aria-hidden="true"><div class="track" id="marqueeTrack"></div></div>
+
+ <div class="bento">
+  <section class="tile wide reveal" id="services">
+   <p class="eyebrow">Our services</p>
+   <h2>Embrace your curls, elevate your style</h2>
+   <p style="color:var(--muted);max-width:70ch">At KL's, the team specialises in nurturing and styling natural hair with expert care, from deep conditioning treatments to protective styles and precision cuts. Filter by what you need, then book it straight into the form below.</p>
+   <div class="tabs" role="tablist" aria-label="Service categories">
+    <button class="tab on" data-filter="all">All services</button>
+    <button class="tab" data-filter="styling">Styling</button>
+    <button class="tab" data-filter="pampering">Pampering</button>
+    <button class="tab" data-filter="bridal">Bridal</button>
+    <button class="tab" data-filter="training">Training</button>
+   </div>
+   <div class="svc-grid" id="svcGrid"></div>
+  </section>
+
+  <section class="tile half dark reveal">
+   <p class="eyebrow">Meet our CEO</p>
+   <h2>Kemi Lewis</h2>
+   <p class="lede" style="margin-bottom:0">Founder and creative director, with over two decades spanning corporate governance, legal advisory and natural hair care entrepreneurship. Kemi pioneered Nigeria's first natural hair salon and grew KL's from a single location into a brand spanning three establishments across the Lagos metropolis, with an Online Training Academy empowering women and stylists globally.</p>
+  </section>
+  <section class="tile half olive reveal">
+   <p class="eyebrow">The KL's Academy</p>
+   <h2>More than a salon</h2>
+   <p style="margin-bottom:14px">KL's is an educational hub: workshops, seminars and training sessions for stylists and customers, plus scheduled and recorded natural hair training. Courses include 1 month Braiding, 2-month Natural Hairdressing, Color and texture release, and the Teen Summer Hair Camp.</p>
+   <button class="btn" data-book="Training enquiry">Enquire about training</button>
+  </section>
+
+  <section class="tile wide reveal" id="branches" style="background:transparent;box-shadow:none;padding:6px 2px 0">
+   <p class="eyebrow">Our locations</p>
+   <h2>Choose your branch</h2>
+  </section>
+  <section class="tile branch reveal">
+   <span class="pill">Dolphin Estate, Ikoyi</span>
+   <p class="addr">29D Ikorodu Crescent, Dolphin Estate, Ikoyi, Lagos</p>
+   <p class="hours">Tue to Wed: 9am to 6pm
+Thu: 10am to 6pm
+Fri to Sat: 9am to 6pm
+Sun: 1pm to 7pm</p>
+   <a class="tel" href="tel:+2348091166355">0809 116 6355</a>
+   <button class="btn ghost" data-branch="Dolphin Estate, Ikoyi">Book at Dolphin</button>
+  </section>
+  <section class="tile branch reveal">
+   <span class="pill">Lekki</span>
+   <p class="addr">11A Kayode Otitoju Street, off Admiralty Road, Lekki, Lagos</p>
+   <p class="hours">Mon to Thu: 9am to 6pm
+Fri: 10am to 6pm
+Sat: 9am to 6pm</p>
+   <a class="tel" href="tel:+2349039858484">0903 985 8484</a>
+   <button class="btn ghost" data-branch="Lekki">Book at Lekki</button>
+  </section>
+  <section class="tile branch reveal">
+   <span class="pill">Ogba</span>
+   <p class="addr">Praise House, 42 Adeniji Street (by AY Hotel), Ogba, Lagos</p>
+   <p class="hours">Tue: 9am to 6pm
+Wed: 10am to 6pm
+Thu to Sat: 9am to 6pm
+Sun: 1pm to 7pm</p>
+   <a class="tel" href="tel:+2349011228844">0901 122 8844</a>
+   <button class="btn ghost" data-branch="Ogba">Book at Ogba</button>
+  </section>
+  <section class="tile clay reveal">
+   <p class="eyebrow">Products too</p>
+   <h3>Take the care home</h3>
+   <p style="margin-bottom:14px">The KL's shop carries Ayurvedic herbs, conditioners, deep conditioner, leave-in conditioner, daily moisturizer, edge control, oils, powders and sulfate free moisturizing shampoo.</p>
+   <a class="btn ghost" style="color:#fff;border-color:#fff" href="https://klsnaturals.com/products/" target="_blank" rel="noopener">Shop on klsnaturals.com</a>
+  </section>
+
+  <section class="tile wide reveal" id="book">
+   <p class="eyebrow">Book a service</p>
+   <h2>One booking, any branch</h2>
+   <p style="color:var(--muted);max-width:70ch">Choose your branch, service, date and time. Your booking opens as a ready to send email to the KL's team with your reference code, so nothing gets lost between three phone lines.</p>
+   <div class="booking">
+    <form id="bookForm" novalidate>
+     <label>Branch</label>
+     <div class="chips" id="branchChips">
+      <button type="button" class="chip on" data-v="Dolphin Estate, Ikoyi">Dolphin Estate, Ikoyi</button>
+      <button type="button" class="chip" data-v="Lekki">Lekki</button>
+      <button type="button" class="chip" data-v="Ogba">Ogba</button>
+     </div>
+     <label for="service">Service</label>
+     <select id="service"></select>
+     <div class="two">
+      <div><label for="date">Preferred date</label><input type="date" id="date" required></div>
+      <div><label>Preferred time</label>
+       <div class="chips" id="timeChips">
+        <button type="button" class="chip on" data-v="Morning, 9am to 12pm">Morning</button>
+        <button type="button" class="chip" data-v="Afternoon, 12pm to 3pm">Afternoon</button>
+        <button type="button" class="chip" data-v="Late afternoon, 3pm to 6pm">3pm to 6pm</button>
+        <button type="button" class="chip" data-v="Sunday afternoon, 1pm to 7pm">Sunday pm</button>
+       </div>
+      </div>
+     </div>
+     <div class="two">
+      <div><label for="name">Your name</label><input id="name" autocomplete="name" required placeholder="Full name"></div>
+      <div><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" required placeholder="0800 000 0000"></div>
+     </div>
+     <label for="notes">Anything the team should know? (optional)</label>
+     <textarea id="notes" rows="3" placeholder="Hair length, occasion, stylist preference, wedding date for bridal..."></textarea>
+     <p style="margin:16px 0"><button class="btn" type="submit" style="width:100%;justify-content:center">Send booking to KL's</button></p>
+     <p style="color:var(--muted);font-size:.9rem">Prices are confirmed by the team when they reply, as they depend on your hair and the service. Prefer to talk? Call your branch above.</p>
+     <div class="confirm" id="confirm" role="status"></div>
+    </form>
+    <aside class="summary" aria-label="Booking summary">
+     <h3>Your booking</h3>
+     <dl>
+      <dt>Branch</dt><dd id="sBranch">Dolphin Estate, Ikoyi</dd>
+      <dt>Service</dt><dd id="sService">-</dd>
+      <dt>Date</dt><dd id="sDate">Pick a date</dd>
+      <dt>Time</dt><dd id="sTime">Morning, 9am to 12pm</dd>
+      <dt>Name</dt><dd id="sName">-</dd>
+     </dl>
+     <div class="ref" id="sRef">KLS-000000-0000</div>
+     <p style="font-size:.88rem;color:#cbb5a4;margin-top:12px">Quote this reference if you call the branch, so the team can find your booking straight away.</p>
+    </aside>
+   </div>
+  </section>
+
+  <section class="tile wide reveal" id="voices" style="background:transparent;box-shadow:none;padding:6px 2px 0">
+   <p class="eyebrow">What our trusted clients say</p>
+   <h2>Client voices</h2>
+  </section>
+  <section class="tile reveal" style="grid-column:span 2"><p class="quote">"Excellent service, as always. Very good quality products that have never been compromised in all my years since discovering KLS over 7 years ago."</p><p class="who">Amina S.</p></section>
+  <section class="tile reveal"><p class="quote">"I had a great experience at KLS Lekki, my service was provided by Mabel, she was amazing, very caring, respectful and knowledgeable."</p><p class="who">Mrs Sade L.</p></section>
+  <section class="tile reveal"><p class="quote">"Courteous, professional and friendly staff. Serene environment. They are good at what they do. You have won my heart."</p><p class="who">Prof. Funke</p></section>
+
+  <section class="tile half reveal" id="faq">
+   <p class="eyebrow">Questions</p>
+   <h2>Before you book</h2>
+   <div id="faqList"></div>
+  </section>
+  <section class="tile half dark reveal">
+   <p class="eyebrow">Our promise</p>
+   <h2>Redefining beauty for the African woman</h2>
+   <p class="lede">Excellence in every coil and every kink, integrity in every product, and warmth in every visit. That is the KL's standard across all three branches.</p>
+   <a class="btn" href="#book">Book your visit</a>
+  </section>
+ </div>
+</main>
+
+<footer><div class="wrap">
+ <div class="foot">
+  <div><h3>KL's Natural Beauty Bar</h3><p>Redefining beauty for the African woman, one natural strand at a time.</p></div>
+  <div><h3>Branches</h3><p>Dolphin Estate: 29D Ikorodu Crescent, Ikoyi<br>Lekki: 11A Kayode Otitoju Street<br>Ogba: Praise House, 42 Adeniji Street</p></div>
+  <div><h3>Contact</h3><p><a href="tel:+2348091166355">0809 116 6355</a> Dolphin<br><a href="tel:+2349039858484">0903 985 8484</a> Lekki<br><a href="tel:+2349011228844">0901 122 8844</a> Ogba<br><a href="mailto:info@klsnaturals.com">info@klsnaturals.com</a></p></div>
+ </div>
+ <div class="credit"><span>Sample website built by Villesage</span><span>Photography is illustrative. Facts from klsnaturals.com.</span></div>
+</div></footer>
+
+<a class="btn float-book" href="#book">Book a service</a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* mobile menu */
+var burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
+burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o);});
+menu.addEventListener('click',function(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');});
+
+/* marquee content (looping motion) */
+var words=['Two-strand twists','Bantu knots','Flat twists','Rod sets','Comb coils','Crochet braids','Marley twists','Finger coils','Goddess locs','Didi extensions','Updos','Bridal styling'];
+var half=words.map(function(w){return '<span>'+w+' <i>&#10022;</i></span>';}).join('');
+document.getElementById('marqueeTrack').innerHTML=half+half;
+
+/* photo crossfade loop */
+var slides=document.querySelectorAll('.photo .slide'),si=0;
+if(!reduced && slides.length>1){setInterval(function(){slides[si].classList.remove('on');si=(si+1)%slides.length;slides[si].classList.add('on');},4200);}
+
+/* services */
+var SERVICES=[
+ {cat:'styling',name:'Styling and protective styles',desc:'Two-strand twists, Bantu knots, flat twists, rod sets, comb coils, crochet braids, Marley twists, finger coils, goddess locs, Didi extensions and updos.'},
+ {cat:'pampering',name:'Natural hair nurturing and pampering',desc:'Ayurveda, moisturizing, reconstructive and detoxifying treatments, scalp microdermabrasion and oil therapy for your natural tresses.'},
+ {cat:'bridal',name:'Bridal hair styling',desc:'Packages to suit every beautiful natural bride, for the special day. Share your wedding date and location in the notes.'},
+ {cat:'training',name:'Training workshops',desc:'Scheduled and recorded natural hair training workshops to take stylists and their businesses to the next level.'},
+ {cat:'training',name:'KL\u2019s Academy courses',desc:'1 month Braiding, 2-month Natural Hairdressing, Color and texture release course, and the Teen Summer Hair Camp.'},
+ {cat:'styling',name:'Precision cuts and care',desc:'Deep conditioning treatments, protective styles and precision cuts designed around your hair\u2019s health, beauty and strength.'}
+];
+var grid=document.getElementById('svcGrid'),sel=document.getElementById('service');
+function renderSvc(f){
+ grid.innerHTML=SERVICES.filter(function(s){return f==='all'||s.cat===f;}).map(function(s){
+  return '<article class="svc"><span class="cat">'+s.cat+'</span><h3>'+s.name+'</h3><p>'+s.desc+'</p><div class="row"><span class="price">Confirm price on enquiry</span><button class="booklink" data-book="'+s.name+'">Book this &#8594;</button></div></article>';
+ }).join('');
+ bindBook();
+}
+sel.innerHTML=SERVICES.map(function(s){return '<option>'+s.name+'</option>';}).join('')+'<option>Training enquiry</option><option>General enquiry, advise me</option>';
+document.querySelectorAll('.tab').forEach(function(t){t.addEventListener('click',function(){
+ document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('on');});t.classList.add('on');renderSvc(t.dataset.filter);
+});});
+
+/* booking state */
+var state={branch:'Dolphin Estate, Ikoyi',time:'Morning, 9am to 12pm'};
+var ref='KLS-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(1000+Math.random()*9000);
+document.getElementById('sRef').textContent=ref;
+var dateEl=document.getElementById('date');dateEl.min=new Date().toISOString().slice(0,10);
+function sync(){
+ document.getElementById('sBranch').textContent=state.branch;
+ document.getElementById('sService').textContent=sel.value;
+ document.getElementById('sTime').textContent=state.time;
+ document.getElementById('sDate').textContent=dateEl.value?new Date(dateEl.value+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}):'Pick a date';
+ document.getElementById('sName').textContent=document.getElementById('name').value||'-';
+}
+function chips(id,key){document.querySelectorAll('#'+id+' .chip').forEach(function(c){c.addEventListener('click',function(){
+ document.querySelectorAll('#'+id+' .chip').forEach(function(x){x.classList.remove('on');});c.classList.add('on');state[key]=c.dataset.v;sync();
+});});}
+chips('branchChips','branch');chips('timeChips','time');
+[sel,dateEl,document.getElementById('name')].forEach(function(el){el.addEventListener('input',sync);el.addEventListener('change',sync);});
+
+function gotoBook(service,branch){
+ if(service){for(var i=0;i<sel.options.length;i++){if(sel.options[i].text===service){sel.selectedIndex=i;break;}}}
+ if(branch){state.branch=branch;document.querySelectorAll('#branchChips .chip').forEach(function(c){c.classList.toggle('on',c.dataset.v===branch);});}
+ sync();document.getElementById('book').scrollIntoView({behavior:reduced?'auto':'smooth'});
+}
+function bindBook(){document.querySelectorAll('[data-book]').forEach(function(b){b.onclick=function(){gotoBook(b.dataset.book,null);};});}
+document.querySelectorAll('[data-branch]').forEach(function(b){b.addEventListener('click',function(){gotoBook(null,b.dataset.branch);});});
+renderSvc('all');sync();
+
+document.getElementById('bookForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ var name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim();
+ if(!name||!phone||!dateEl.value){alert('Please add your name, phone number and a preferred date.');return;}
+ var body=['Hello KL\u2019s Natural Beauty Bar,','', 'I would like to book a service.','',
+  'Reference: '+ref,'Branch: '+state.branch,'Service: '+sel.value,
+  'Preferred date: '+document.getElementById('sDate').textContent,'Preferred time: '+state.time,
+  'Name: '+name,'Phone: '+phone,
+  'Notes: '+(document.getElementById('notes').value.trim()||'None'),'',
+  'Please confirm my appointment and the price. Thank you.'].join('\n');
+ var url='mailto:info@klsnaturals.com?subject='+encodeURIComponent('Booking '+ref+': '+sel.value+' at '+state.branch)+'&body='+encodeURIComponent(body);
+ var c=document.getElementById('confirm');
+ c.innerHTML='<strong>Almost done, '+name.split(' ')[0]+'.</strong> Your email app should open with your booking ready to send. Your reference is <strong>'+ref+'</strong>. If nothing opened, email <a href="'+url+'">info@klsnaturals.com</a> with that reference.';
+ c.classList.add('show');
+ window.location.href=url;
+});
+
+/* FAQ */
+var FAQS=[
+ ['How do I book at a specific branch?','Pick your branch in the booking form above: Dolphin Estate Ikoyi, Lekki or Ogba. Your booking goes to the KL\u2019s team with your branch and reference code, and they confirm back. You can also call the branch directly on the numbers listed.'],
+ ['Why is there no price list here?','Prices depend on your hair, its length and the service you choose, so the team confirms your price when they reply to your booking. Nothing is charged before that confirmation.'],
+ ['What styles can I get?','Two-strand twists, Bantu knots, flat twists, rod sets, comb coils, crochet braids, Marley twists, finger coils, goddess locs, Didi extensions and updos, plus pampering treatments including Ayurveda, detoxifying and oil therapy.'],
+ ['Do you style brides?','Yes. Bridal hair styling packages are made to suit every natural bride. Choose Bridal hair styling in the form and add your wedding date and location in the notes.'],
+ ['Can I train with KL\u2019s?','Yes. The KL\u2019s Academy runs workshops and courses including 1 month Braiding, 2-month Natural Hairdressing, Color and texture release, and the Teen Summer Hair Camp. Choose a training option in the form to enquire.']
+];
+document.getElementById('faqList').innerHTML=FAQS.map(function(f,i){
+ return '<div class="faq-item'+(i===0?' open':'')+'"><button class="faq-q" aria-expanded="'+(i===0)+'">'+f[0]+'<span class="ic">+</span></button><div class="faq-a"><div><p>'+f[1]+'</p></div></div></div>';
+}).join('');
+document.querySelectorAll('.faq-q').forEach(function(q){q.addEventListener('click',function(){
+ var item=q.parentElement,was=item.classList.contains('open');
+ document.querySelectorAll('.faq-item').forEach(function(x){x.classList.remove('open');x.querySelector('.faq-q').setAttribute('aria-expanded','false');});
+ if(!was){item.classList.add('open');q.setAttribute('aria-expanded','true');}
+});});
+
+/* count-up */
+function countUp(el){
+ var end=+el.dataset.count,suf=el.dataset.suffix||'';
+ if(reduced){el.textContent=end.toLocaleString()+suf;return;}
+ var t0=null;
+ function step(ts){if(!t0)t0=ts;var p=Math.min((ts-t0)/1400,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString()+suf;if(p<1)requestAnimationFrame(step);}
+ requestAnimationFrame(step);
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);io.unobserve(e.target);}});},{threshold:.4});
+document.querySelectorAll('.num').forEach(function(n){io.observe(n);});
+
+/* GSAP entrances, initial states set in JS only */
+if(window.gsap && !reduced){
+ gsap.registerPlugin(ScrollTrigger);
+ gsap.utils.toArray('.reveal').forEach(function(el,i){
+  gsap.from(el,{y:26,opacity:0,duration:.7,ease:'power3.out',delay:(i%4)*.06,
+   scrollTrigger:{trigger:el,start:'top 92%'}});
+ });
+}
+</script>
+</body>
+</html>
